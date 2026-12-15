@@ -3,14 +3,8 @@ const questionRepository = require('../repositories/question.repository');
 const playerRepository = require('../repositories/player.repository');
 const answerRepository = require('../repositories/answer.repository');
 const { badRequest, forbidden, notFound, conflict } = require('../errors/app-error');
-
-// Pure scoring function: base 1000, wrong or late -> 0, otherwise round(base * (1 - elapsed / (2 * limit))).
-function pointsFor(question, isCorrect, elapsedMs) {
-  const limitMs = ((question && question.time_limit_seconds) || 20) * 1000;
-  if (!isCorrect || elapsedMs < 0 || elapsedMs > limitMs) return 0;
-  const base = (question && question.points) || 1000;
-  return Math.round(base * (1 - elapsedMs / (2 * limitMs)));
-}
+// The pure scoring rule lives in scoring.js so the seeders can reuse it.
+const { pointsFor } = require('./scoring');
 
 async function getCurrentQuestion(code) {
   const session = await sessionService.findOrFail(code);
