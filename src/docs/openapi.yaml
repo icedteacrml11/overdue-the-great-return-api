@@ -4,7 +4,7 @@
 openapi: 3.0.3
 info:
   title: "Overdue: The Great Return API"
-  version: 1.0.0
+  version: 1.0.1
   description: >
     Backend API for Overdue: The Great Return, a multiplayer quiz race for the SorSU Bulan Campus library.
     A host builds a question set, opens a game with a six-digit join code, and players race to return
@@ -416,7 +416,7 @@ paths:
               example:
                 status: ok
                 service: overdue-the-great-return-api
-                version: 1.0.0
+                version: 1.0.1
                 database: up
                 uptime_seconds: 42
                 timestamp: "2026-11-25T02:00:00.000Z"
@@ -440,7 +440,7 @@ paths:
                 description: Race across campus to return 10 overdue books by answering trivia questions.
                 min_players: 1
                 max_players: 30
-                version: 1.0.0
+                version: 1.0.1
   /results:
     get:
       tags:

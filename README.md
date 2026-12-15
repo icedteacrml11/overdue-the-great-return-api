@@ -77,7 +77,7 @@ The seeded finished game `482913` was played to the end by `Bookmarked`, `DeweyD
 
 Base URL: `http://localhost:3001/api/v1`
 
-### Hub Contract v1.2
+### Hub Contract v1.3
 
 | Method | Path | Who may call it | Purpose | Success |
 |---|---|---|---|---|
@@ -116,7 +116,7 @@ Base URL: `http://localhost:3001/api/v1`
 |---|---|---|---|---|
 | POST | /sessions | A host or admin | Starts a game in `LOBBY` status. The server generates the six-digit `code`. | 201 |
 | GET | /sessions/:code | Anyone | Reads one game session by its six-digit code | 200 |
-| PATCH | /sessions/:code | The host of that game (or admin) | Changes the session status (`LOBBY` → `ACTIVE`/`RUNNING` → `FINISHED`) or advances `current_position` | 200 |
+| PATCH | /sessions/:code | The host of that game (or admin) | Changes the session status (`LOBBY` → `RUNNING` → `FINISHED`) or advances `current_position` | 200 |
 | POST | /sessions/:code/players | Any account | Joins a game in `LOBBY` (`201`) or rejoins an existing seat (`200`) | 201 / 200 |
 | GET | /sessions/:code/players | Anyone | Lists nicknames, scores, and distance progress for a game session | 200 |
 | GET | /sessions/:code/question | Anyone | Reads the current question and its choices (never exposes `is_correct`) | 200 |
@@ -125,22 +125,29 @@ Base URL: `http://localhost:3001/api/v1`
 
 ## Scoring formula
 
-Server-side scoring (`pointsFor(question, isCorrect, elapsedMs)`):
+Server-side scoring, one pure function: `pointsFor(question, isCorrect, elapsedMs)` in `src/services/scoring.js`. The server measures `elapsedMs` from `question_started_at`; the client never sends a time or a score.
 - Base score: `1000` points per question, time limit `limit = time_limit_seconds * 1000` ms.
-- Wrong or late (`elapsedMs > limit`) answers receive `0` points.
-- Correct answers within the time limit receive `round(1000 * (1 - elapsedMs / (2 * limit)))` points (for example, answering a 20 s question in 10 s awards `750` points) and advance `distance_progress` by 1 book returned (up to 10).
+- Wrong or late (`elapsedMs > limit`) answers receive `0` points and return no book.
+- A correct answer in time earns a fixed 60% **book share** plus a **speed bonus** of up to 40% that shrinks to 0 at the limit: `round(1000 * (0.6 + 0.4 * (1 - elapsedMs / limit)))`. Examples: `1000` at 0 s, `800` at half time (10 s of 20 s), `600` exactly at the limit.
+- Every scored answer returns one book: `distance_progress + 1` (0 to 10).
+
+Why this formula: answering correctly is always worth more than half the points (returning the book matters most), and speed still separates players with the same number of books.
 
 ## What "completed" means in my game
 
-A player has completed the game when they reach a distance progress of 10 by answering trivia questions correctly to return all 10 overdue books, or when they have answered all questions in the active session. A game session is completed (status `FINISHED`) once the first player successfully returns all 10 books or when all questions have concluded, recording the winner in `winner_player_id`.
+A player has **completed** the game (`completed: true` in `/results`) when they returned all 10 books (`distance_progress = 10`) or answered every question of the game's question set.
+
+A game ends (status `FINISHED`) in one of two ways:
+- **A player returns the 10th book.** The answer that does it ends the game at once, and that player is recorded in `winner_player_id`. The update only changes a game that is still `RUNNING`, so if two players finish at the same moment only the first one wins.
+- **The host ends it** with `PATCH /sessions/:code { "status": "FINISHED" }`. If the game was `RUNNING`, the top score wins; a lobby that never ran has no winner.
 
 ## Tables
 
 - `users` — Player, host, and admin accounts with authentication credentials and role constraints.
 - `question_sets` — Collections of campus and library trivia questions curated by hosts.
-- `questions` — Trivia questions with order sequence, question type (`MULTIPLE_CHOICE`, `TRUE_FALSE`), point value, and time limit.
+- `questions` — Trivia questions with order sequence, question type (`MULTIPLE_CHOICE`, `TRUE_FALSE`), and time limit.
 - `choices` — Answer options for each question with position numbering and correctness indicator.
-- `sessions` — Multiplayer tournament sessions tracked by unique 6-character join code, lifecycle status, and winner reference.
+- `sessions` — Multiplayer tournament sessions tracked by a unique six-digit join code, lifecycle status, and winner reference.
 - `session_players` — Session participants tracking seat assignment, nickname, cumulative score, and distance progress (0–10 books returned).
 - `player_answers` — Recorded player answers per question with response time, chosen option, correctness, and points earned.
 
@@ -155,6 +162,17 @@ npm test
 # Run tests with line, statement, function, and branch coverage
 npm run test:coverage
 ```
+
+The Postman collection (`postman/overdue-week-11.postman_collection.json`, 80 requests) plays a whole game end to end. Start from the seed data, start the API, then run it in Postman (Run collection) or from the command line:
+
+```bash
+npm run db:reset
+npm run dev
+# in a second terminal
+npx newman run postman/overdue-week-11.postman_collection.json -e postman/environments/Local.postman_environment.json
+```
+
+To run it against Render, import `postman/environments/Render.postman_environment.json` and type the live Hub key into its `hubKey` value in Postman only (never commit it). The live database has no seed data, so create the accounts first (see `docs/user-guide.md`).
 
 ## Database scripts
 
@@ -180,7 +198,7 @@ This repository includes a Render Blueprint in `render.yaml` (`overdue-the-great
 3. **Production startup (`npm run start:render`)**: Runs `sequelize-cli db:migrate && node scripts/create-admin.js && node src/server.js`. Seeders (`db:seed:all`) are intentionally **not** run in production so demo accounts with known passwords are never created on the public server.
 4. **Verify**: Open `/api/v1/health` (`https://overdue-the-great-return-orlina.onrender.com/api/v1/health`) and verify `"database": "up"`, and explore endpoints at `/api/v1/docs/`.
 
-> **Free-tier limits:** The Render free web service sleeps after 15 minutes of inactivity (taking ~1 minute to wake on the next request), uploaded cover files on the ephemeral disk do not survive restarts, and the free PostgreSQL database created on **Nov 14, 2026** expires 30 days after creation (Dec 14, 2026).
+> **Free-tier limits:** The Render free web service sleeps after 15 minutes of inactivity (taking ~1 minute to wake on the next request), uploaded cover files on the ephemeral disk do not survive restarts, and the free PostgreSQL database expires 30 days after creation. The first one (Nov 14, 2026) expired on Dec 14, 2026; it was recreated from the Blueprint on **Dec 15, 2026** and expires on **Jan 14, 2027**.
 
 ## SE1 Portfolio
 
@@ -192,6 +210,6 @@ Complete as-built documentation for CS 313 Software Engineering 1 and SE2 handof
 - [User Guide](docs/user-guide.md) — Step-by-step workflows for Players, Hosts, Admins, and the Library Game Hub
 - [SE2 Handoff](docs/se2-handoff.md) — Live URL, auth/CORS rules, screen-to-endpoint map, known limits, and prioritized SE2 backlog
 - [System Diagrams](docs/diagrams/README.md) — Six exported architecture and UML diagrams (`architecture`, `erd`, `use-case`, `class`, `sequence`, `activity`)
-- [Development Journey](docs/development-journey.md) — Milestone-by-milestone engineering log (`M1`–`M6`)
-- [Changelog](CHANGELOG.md) — Release notes (`v0.1.0` through `v1.0.0`)
+- [Development Journey](docs/development-journey.md) — Milestone-by-milestone engineering log (`M1`–`M7`)
+- [Changelog](CHANGELOG.md) — Release notes (`v0.1.0` through `v1.0.1`)
 

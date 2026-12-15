@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>architecture</title>
+<link rel="stylesheet" href="diagram.css">
+<style> body { width: 1400px; } </style>
+</head>
+<body>
+<header>
+  <h1>System Architecture: Overdue: The Great Return API</h1>
+  <p>As-built Express 5 layered architecture, security boundaries, and PostgreSQL persistence (v1.0.1)</p>
+</header>
+<main>
+  <div class="row">
+    <div class="box c-blue"><h3>Player / Browser Frontend (SE2 / Swagger UI)</h3>
+      <div>HTTP/JSON over HTTPS + <code>Authorization: Bearer &lt;JWT&gt;</code><br>CORS checked against <code>env.corsOrigins</code></div></div>
+    <div class="box c-teal"><h3>Host &amp; Admin Clients (Postman / Frontend)</h3>
+      <div>Question bank CRUD, cover uploads (multipart/form-data)<br>Session launch, advance (<code>current_position</code>), finish</div></div>
+    <div class="box c-purple"><h3>SorSU Library Game Hub (External Consumer)</h3>
+      <div>Polls <code>/health</code>, <code>/game-info</code>, and <code>/results?since=</code><br>Authenticates <code>/results</code> via <code>X-Hub-Key</code> header</div></div>
+  </div>
+  <div class="down">&#9660;</div>
+  <div class="box"><h3>Express 5 Global App Middleware (src/app.js)</h3>
+    <div>1. <code>app.set("trust proxy", 1)</code> &rarr; 2. <code>helmet({ crossOriginResourcePolicy: "cross-origin" })</code> &rarr; 3. <code>cors</code> (origin allow-list) &rarr; 4. <code>morgan</code> (not in tests) &rarr; 5. <code>express.json()</code> &rarr; 6. <code>/uploads</code> static</div></div>
+  <div class="down">&#9660;</div>
+  <div class="row">
+    <div class="box c-sky" style="flex:1.1"><h3>Protected &amp; Authenticated Branch (src/routes/index.js)</h3>
+      <div>1. <code>currentUser</code> (verifies HS256 JWT, reloads the account from the DB)<br>
+      2. <code>requireUser(...roles)</code>: ADMIN | HOST, ADMIN | any logged-in account (guards run before validation)<br>
+      3. <code>express-validator</code> chains + <code>validate()</code> &rarr; 400 VALIDATION_FAILED<br>
+      4. <code>uploadCover</code> (multer): PNG/JPEG &le; 1 MB, UUID file name under <code>uploads/covers/</code></div></div>
+    <div class="box c-purple"><h3>Public &amp; Hub Branch (mounted before currentUser)</h3>
+      <div><code>GET /health</code> &rarr; health (DB ping: 200 ok / 503)<br>
+      <code>GET /game-info</code> &rarr; Hub Contract v1.3 card<br>
+      <code>GET /results</code> &rarr; <code>requireHubKey</code> (crypto.timingSafeEqual) &rarr; results<br>
+      <code>GET /openapi.json</code> &amp; <code>/docs/</code> &rarr; Swagger UI</div></div>
+  </div>
+  <div class="down">&#9660;</div>
+  <div class="row">
+    <div class="box c-green" style="flex:2.2"><h3>Controllers &amp; Explicit Serialization (src/controllers/)</h3>
+      <div>auth | question-set | session | player | health | game-info | results<br>
+      Read ONLY <code>matchedData(req)</code>; send <code>toUserJson</code> / <code>toJson</code> / <code>toPublicQuestionJson</code> (never <code>password_hash</code> or <code>is_correct</code>)<br>
+      Unmatched route &rarr; not-found (404) | thrown AppError / DB constraint &rarr; error-handler (constraint-map &rarr; 409)</div></div>
+    <div class="box c-red"><h3>Centralized Errors (src/errors, src/middlewares)</h3>
+      <div><code>app-error.js</code>: badRequest / unauthorized / forbidden / notFound / conflict<br>
+      <code>db-errors.js</code> + <code>constraint-map.js</code> &rarr; 409 SCHOOL_ID_TAKEN, NICKNAME_TAKEN, ALREADY_ANSWERED, QUESTION_SET_IN_USE</div></div>
+  </div>
+  <div class="down">&#9660;</div>
+  <div class="box c-orange"><h3>Domain Service Layer (src/services/)</h3>
+    <div>auth.service (register forces PLAYER, dummy-hash login, 409 SELF_ROLE_CHANGE) | question-set.service (owner check, frozen once used)<br>
+    session.service (six-digit code, NEXT_STATUS <span class="new">LOBBY &rarr; RUNNING &rarr; FINISHED</span>, next position only, host end: top score wins) | player.service (join 201 / rejoin 200)<br>
+    <span class="new">scoring.js: pointsFor = round(1000 &times; (0.6 + 0.4 &times; (1 &minus; elapsed / limit)))</span> | gameplay.service (server-timed answers, <span class="new">10th book &rarr; finishWithWinner</span>, ranks 1,2,2,4) | results.service (podium top 3)</div></div>
+  <div class="down">&#9660;</div>
+  <div class="row">
+    <div class="box c-slate" style="flex:2.6"><h3>Repositories &amp; Transactions (src/repositories/)</h3>
+      <div>user | question-set (findAndCountAll + Op.iLike) | question (transaction createWithChoices / updateWithChoices)<br>
+      session (<span class="new">finishWithWinner: UPDATE &hellip; WHERE status = 'RUNNING'</span>) | player | answer (recordAnswer: transaction + seat.increment) | results (parameterized SQL) | health</div></div>
+    <div class="box c-slate"><h3>Security &amp; Config (src/security, src/config)</h3>
+      <div><code>password.js</code> (bcrypt cost 10 + DUMMY_HASH) | <code>token.js</code> (JWT)<br>
+      <code>env.js</code> (fail-fast keys, DATABASE_URL, &lt;DB_NAME&gt;_test)</div></div>
+  </div>
+  <div class="down">&#9660;</div>
+  <div class="box c-light"><h3>Sequelize 6 Models &amp; PostgreSQL (src/models/index.js + 12 migrations in db/migrations/)</h3>
+    <div>One shared Sequelize pool &rarr; 7 tables: users | question_sets | questions | choices | sessions | session_players | player_answers</div></div>
+  <div class="legend"><span class="new">Highlighted</span> = changed in v1.0.1.</div>
+</main>
+</body>
+</html>

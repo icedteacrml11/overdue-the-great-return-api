@@ -1,6 +1,6 @@
 # Data dictionary
 
-Generated from the database by `npm run docs:dictionary` on 2026-11-14, then described by hand.
+Generated from the database by `npm run docs:dictionary` on 2026-12-15, then described by hand.
 
 ### `choices`
 
@@ -51,7 +51,7 @@ Generated from the database by `npm run docs:dictionary` on 2026-11-14, then des
 | Column | Type | Null | Default | Keys and rules | Description |
 |---|---|---|---|---|---|
 | `id` | integer | no | auto number | PK | Auto-incremented unique identifier for a player's seat inside one session. |
-| `session_id` | integer | no |  | FK REFERENCES sessions(id) ON DELETE CASCADE; UNIQUE (uq_one_seat); UNIQUE (uq_player_nickname) | Game session this participant joined. |
+| `session_id` | integer | no |  | UNIQUE (uq_player_nickname); FK REFERENCES sessions(id) ON DELETE CASCADE; UNIQUE (uq_one_seat) | Game session this participant joined. |
 | `user_id` | integer | no |  | FK REFERENCES users(user_id) ON DELETE CASCADE; UNIQUE (uq_one_seat) | Authenticated user account holding this seat (at most one seat per user per session). |
 | `nickname` | character varying(30) | no |  | UNIQUE (uq_player_nickname) | Display name shown on leaderboards and Hub results (unique within a session, 2 to 30 chars). |
 | `score` | integer | no | `0` | CHECK (ck_score_non_negative) | Cumulative session score updated atomically via Sequelize increment(); constrained to >= 0. |
@@ -66,9 +66,9 @@ Generated from the database by `npm run docs:dictionary` on 2026-11-14, then des
 | `join_code` | character(6) | no |  | UNIQUE (sessions_join_code_key) | Server-generated six-digit code (100000 to 999999) players use to join the lobby. |
 | `host_id` | integer | no |  | FK REFERENCES users(user_id) ON DELETE CASCADE | Account of the host controlling this game session. |
 | `question_set_id` | integer | no |  | FK REFERENCES question_sets(id) ON DELETE RESTRICT | Question set used by this game; RESTRICT prevents deleting a set once played. |
-| `status` | character varying(20) | no | `'LOBBY'` | CHECK (ck_sessions_status) | Current game phase restricted by DB check to LOBBY, ACTIVE, RUNNING, or FINISHED. |
-| `winner_player_id` | integer | yes |  | FK REFERENCES session_players(id) ON DELETE SET NULL | Seat ID of the winning player recorded when the session finishes (null in lobby or on empty games). |
-| `started_at` | timestamp with time zone | yes |  |  | Server UTC timestamp when the host transitioned the session from LOBBY to ACTIVE/RUNNING. |
+| `status` | character varying(20) | no | `'LOBBY'` | CHECK (ck_sessions_status) | Current game phase restricted by DB check to LOBBY, RUNNING, or FINISHED; a RUNNING game becomes FINISHED when the host ends it or a player returns the 10th book. |
+| `winner_player_id` | integer | yes |  | FK REFERENCES session_players(id) ON DELETE SET NULL | Seat ID of the winner: the first player to return 10 books, or the top score when the host ends a RUNNING game (null for a lobby that never ran). |
+| `started_at` | timestamp with time zone | yes |  |  | Server UTC timestamp when the host transitioned the session from LOBBY to RUNNING. |
 | `ended_at` | timestamp with time zone | yes |  |  | Server UTC timestamp when the host transitioned the session to FINISHED (used by ?since=). |
 | `created_at` | timestamp with time zone | no | `now()` |  | Server UTC timestamp when the session lobby was opened. |
 | `current_position` | integer | no | `0` |  | Current active question position (0 while in LOBBY, 1..N while RUNNING). |

@@ -1,4 +1,4 @@
-# API reference: Overdue: The Great Return API 1.0.0
+# API reference: Overdue: The Great Return API 1.0.1
 
 Generated from `src/docs/openapi.yaml` by `npm run docs:api`. Base URL: `/api/v1`. Try every endpoint in Swagger UI at `/api/v1/docs/`.
 

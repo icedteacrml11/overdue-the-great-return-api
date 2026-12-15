@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>class</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  body { width: 1500px; }
+  .models .box > div, .services .box > div { min-height: 132px; }
+  .arrow { color: #334155; font-size: 18px; align-self: center; flex: 0 0 auto !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Class &amp; Module Diagram (As Built, v1.0.1)</h1>
+  <p>Controllers, services, repositories and Sequelize models, matching the exports in src/</p>
+</header>
+<main>
+  <div class="section-title">Sequelize Domain Models (src/models/)</div>
+  <div class="row models" style="gap:8px">
+    <div class="box"><h3>User</h3><div>user_id: int<br>school_id: string<br>full_name: string<br>email: string<br>role: PLAYER | HOST | ADMIN<br>-password_hash: string (hidden)<br>defaultScope: exclude password_hash</div></div>
+    <div class="arrow">&#9654;</div>
+    <div class="box"><h3>QuestionSet</h3><div>id: int<br>host_id: int<br>title: string<br>cover_url: string?<br>created_at: Date<br>hasMany(Question, Session)</div></div>
+    <div class="arrow">&#9654;</div>
+    <div class="box"><h3>Question &amp; Choice</h3><div>Question: id, question_set_id, question_type, prompt_text, position, time_limit_seconds<br>Choice: id, question_id, choice_text, position, is_correct</div></div>
+    <div class="arrow">&#9654;</div>
+    <div class="box"><h3>Session</h3><div>id: int<br>join_code: char(6)<br>host_id, question_set_id: int<br>status: <span class="new">LOBBY | RUNNING | FINISHED</span><br>current_position: int<br>question_started_at: Date?<br>winner_player_id: int?</div></div>
+    <div class="arrow">&#9654;</div>
+    <div class="box"><h3>SessionPlayer &amp; PlayerAnswer</h3><div>SessionPlayer: id, session_id, user_id, nickname, score, distance_progress (0..10)<br>PlayerAnswer: id, session_player_id, question_id, choice_id, is_correct, points_awarded, elapsed_ms</div></div>
+  </div>
+  <div class="down">&#9650;</div>
+
+  <div class="section-title" style="color:#b45309">Service Modules (src/services/): business rules and orchestration</div>
+  <div class="row services" style="gap:10px">
+    <div class="box c-orange"><h3>auth.service</h3><div>register(data): PLAYER only<br>login({school_id, password})<br>listUsers()<br>changeRole(id, role, actor)<br>uses: userRepository, password.hash / matches, token.issue<br>INVALID_CREDENTIALS, SELF_ROLE_CHANGE (409)</div></div>
+    <div class="box c-orange"><h3>question-set.service</h3><div>list(query, user)<br>get(id, user, {includeQuestions})<br>create / update / remove / updateCover<br>listQuestions / createQuestion<br>updateQuestion / removeQuestion<br>-isOwner(set, user), -ensureMutable(setId) &rarr; 409</div></div>
+    <div class="box c-orange"><h3>session.service &amp; player.service</h3><div>findOrFail(code)<br>create(questionSetId, user)<br>changeStatus(code, payload, user)<br>NEXT_STATUS <span class="new">LOBBY &rarr; RUNNING &rarr; FINISHED</span><br>host end: top score wins<br>join(code, nickname, user): 201 / rejoin 200<br>list(code)</div></div>
+    <div class="box c-orange"><h3>scoring.js (new in v1.0.1)</h3><div><span class="new">pointsFor(q, isCorrect, elapsedMs)</span><br>round(1000 &times; (0.6 + 0.4 &times; (1 &minus; elapsed / limit)))<br>wrong or late &rarr; 0<br>pure: no DB, no clock<br>also used by the seeders</div></div>
+    <div class="box c-orange"><h3>gameplay.service</h3><div>rankLeaderboard(players): 1, 2, 2, 4<br>getCurrentQuestion(code)<br>submitAnswer(code, body, user)<br>checks: RUNNING &rarr; seated &rarr; current question &rarr; valid choice<br><span class="new">book only for points &gt; 0</span><br><span class="new">10th book &rarr; finishWithWinner &rarr; game_finished</span><br>getLeaderboard(code, limit)</div></div>
+    <div class="box c-orange"><h3>results &amp; health.service</h3><div>listFinishedGames(since)<br>rankPlayers(players): ties 1, 1, 3; not completed: null<br>checkDatabase(): "up" | "down"<br>uses: resultsRepository, healthRepository</div></div>
+  </div>
+  <div class="down">&#9650;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9660;</div>
+
+  <div class="row">
+    <div class="box c-green"><h3>Controllers (src/controllers/): HTTP input and output</h3><div>
+      auth.controller: register(), login(), me(), listUsers(), changeRole() &rarr; toUserJson()<br>
+      question-set.controller: list(), get(), create(), update(), remove(), uploadCover(), listQuestions(), createQuestion(), updateQuestion(), removeQuestion() &rarr; toJson / toQuestionJson<br>
+      session.controller: create(), get(), changeStatus(), getCurrentQuestion(), submitAnswer(), getLeaderboard() &rarr; toJson(), toPublicQuestionJson() (omits is_correct)<br>
+      player.controller: join(), list() &rarr; nickname, score, distance_progress only<br>
+      results.controller: getResults() (?since= &rarr; 400 INVALID_SINCE) | health / game-info controllers<br>
+      Shared middleware: currentUser, requireUser(...roles), validate, uploadCover, errorHandler</div></div>
+    <div class="box c-slate"><h3>Repositories (src/repositories/): data access and transactions</h3><div>
+      user.repository: findBySchoolId(), findForLogin() (withPassword), findById(), findAll(), create(), update()<br>
+      question-set.repository: findPage() (Op.iLike + allow-listed order + offset), findById(), create / update / remove<br>
+      question.repository: findAllBySetId(), findBySetAndPosition(), createWithChoices() [tx], updateWithChoices() [tx]<br>
+      session.repository: findByCode(), create(), update(), countByQuestionSet(), <span class="new">finishWithWinner() [WHERE status = 'RUNNING']</span><br>
+      player.repository: findSeat(), countBySession(), findAllBySession(), create()<br>
+      answer.repository: recordAnswer() [transaction: PlayerAnswer.create + seat.increment]<br>
+      results.repository: findFinishedGamePlayers(since) (<span class="new">completed: 10 books or every question answered</span>) | health.repository: ping()</div></div>
+  </div>
+  <div class="legend"><span class="new">Highlighted</span> = changed in v1.0.1.</div>
+</main>
+</body>
+</html>

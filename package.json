@@ -1,6 +1,6 @@
 {
   "name": "overdue-the-great-return-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Multiplayer quiz race API for the Library Game Hub (CS 313 Software Engineering 1)",
   "main": "src/server.js",
   "scripts": {
