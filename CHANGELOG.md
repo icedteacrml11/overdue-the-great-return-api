@@ -2,6 +2,15 @@
 
 All notable changes, newest first.
 
+## 1.0.1 (Week 17): Own demo data, race rules that match the game concept, and documentation fixes
+- Replaced every seeded account, nickname and the demo password (now `Overdue-Demo-2026`) with this project's own data, and rebuilt the seeded finished game `482913` so every answer, score, book count and the winner come from the real scoring rule.
+- New scoring rule in `src/services/scoring.js`: a correct answer in time earns `round(1000 * (0.6 + 0.4 * (1 - elapsed / limit)))` (1000 / 800 / 600); wrong or late answers earn 0 and no longer return a book.
+- The first player to return 10 books now wins and ends the game at once (`game_finished: true`, compare-and-set update in `sessionRepository.finishWithWinner`); a host who ends a running game early makes the top score the winner, and a lobby that never ran has no winner.
+- `RUNNING` is the only in-progress status: migration `20261215000001-limit-session-status` removes `ACTIVE` from `ck_sessions_status`, and `ACTIVE` now answers `400 VALIDATION_FAILED`.
+- `/results` counts a player as completed after returning 10 books or answering every question (the old `distance_progress >= 5` shortcut is gone).
+- Tests: `41` Jest tests (was `33`), `92.02%` lines; Postman collection `80` requests, `0` failed. Removed the stale Week 11 Postman copies (`postman/collections/`, `.postman/`) and added `Local` and `Render` Postman environments.
+- Updated README, technical spec (three new decisions), user guide, SE2 handoff, data dictionary, API reference, game concept and diagrams to describe the build as it now works.
+
 ## 1.0.0 (Weeks 15 to 16): API documentation, Render deployment, and SE1 portfolio
 - Mounted Swagger UI (`/api/v1/docs/`) and OpenAPI 3 specification (`/api/v1/openapi.json` via `src/docs/openapi.yaml`) documenting all 26 operations with schemas, validator limits, and error codes; enabled `tests/api/docs.api.test.js` (`33` Jest tests in `9` files, `92.03%` line coverage).
 - Moved `sequelize-cli` to production `dependencies`, hardened `uploads/covers` runtime directory creation, updated `render.yaml`, and deployed live on Render (`https://overdue-the-great-return-orlina.onrender.com/api/v1`).
