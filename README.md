@@ -59,17 +59,19 @@ npm run dev
 
 ## Demo accounts
 
-All seeded accounts share the demo password **`Aklat-Demo-2026`**:
+All seeded accounts share the demo password **`Overdue-Demo-2026`** (local and test databases only; seeders never run on Render):
 
 | School ID | Name | Role |
 |---|---|---|
-| `2099-0001` | Librarian Clara Reyes | `HOST` |
-| `2099-0099` | Ben Castro | `HOST` |
-| `2099-0002` | Admin Mateo Cruz | `ADMIN` |
-| `2099-1001` | Rina Santos | `PLAYER` |
-| `2099-1002` | Dale Mendoza | `PLAYER` |
-| `2099-1003` | Pao Villanueva | `PLAYER` |
-| `2099-1004` | Bea Bautista | `PLAYER` |
+| `2099-0001` | Librarian Marisol Gutierrez | `HOST` |
+| `2099-0099` | Prof. Elmer Dela Cruz | `HOST` |
+| `2099-0002` | Rafael Dizon | `ADMIN` |
+| `2099-1001` | Joaquin Ramos | `PLAYER` |
+| `2099-1002` | Carmela Aquino | `PLAYER` |
+| `2099-1003` | Nico Salazar | `PLAYER` |
+| `2099-1004` | Trisha Manalo | `PLAYER` |
+
+The seeded finished game `482913` was played to the end by `Bookmarked`, `DeweyDecimal` and `LateReturner`; every seeded answer is scored with the same rule as the API (`src/services/scoring.js`).
 
 ## Endpoints
 

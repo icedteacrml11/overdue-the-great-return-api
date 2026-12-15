@@ -11,8 +11,8 @@ module.exports = {
     await queryInterface.bulkInsert('users', [
       {
         school_id: '2099-0099',
-        full_name: 'Ben Castro',
-        email: 'ben.castro@overdue.test',
+        full_name: 'Prof. Elmer Dela Cruz',
+        email: 'elmer.delacruz@overdue.test',
         role: 'HOST',
         created_at: new Date(),
       },

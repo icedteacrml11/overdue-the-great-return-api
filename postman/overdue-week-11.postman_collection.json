@@ -51,7 +51,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"{{host}}\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"{{host}}\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -79,7 +79,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"{{otherHost}}\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"{{otherHost}}\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -107,7 +107,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"{{player}}\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"{{player}}\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -135,7 +135,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"{{player2}}\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"{{player2}}\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -165,7 +165,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"2099-0002\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"2099-0002\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
@@ -201,7 +201,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"2099-3001\",\n  \"full_name\": \"Nina Cruz\",\n  \"email\": \"nina@overdue.test\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"2099-3001\",\n  \"full_name\": \"Nina Cruz\",\n  \"email\": \"nina@overdue.test\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/register"
           }
@@ -229,7 +229,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"2099-3001\",\n  \"full_name\": \"Other Name\",\n  \"email\": \"other@overdue.test\",\n  \"password\": \"Aklat-Demo-2026\"\n}"
+              "raw": "{\n  \"school_id\": \"2099-3001\",\n  \"full_name\": \"Other Name\",\n  \"email\": \"other@overdue.test\",\n  \"password\": \"Overdue-Demo-2026\"\n}"
             },
             "url": "{{baseUrl}}/auth/register"
           }
@@ -257,7 +257,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"school_id\": \"2099-3002\",\n  \"full_name\": \"Marco Santos\",\n  \"email\": \"marco@overdue.test\",\n  \"password\": \"Aklat-Demo-2026\",\n  \"role\": \"ADMIN\"\n}"
+              "raw": "{\n  \"school_id\": \"2099-3002\",\n  \"full_name\": \"Marco Santos\",\n  \"email\": \"marco@overdue.test\",\n  \"password\": \"Overdue-Demo-2026\",\n  \"role\": \"ADMIN\"\n}"
             },
             "url": "{{baseUrl}}/auth/register"
           }

@@ -173,11 +173,11 @@ components:
           example: "2099-0001"
         full_name:
           type: string
-          example: Librarian Clara Reyes
+          example: Librarian Marisol Gutierrez
         email:
           type: string
           format: email
-          example: clara.reyes@sorsu.edu.ph
+          example: marisol.gutierrez@overdue.test
         role:
           type: string
           enum:
@@ -578,7 +578,7 @@ paths:
                   example: "2099-0001"
                 password:
                   type: string
-                  example: Aklat-Demo-2026
+                  example: Overdue-Demo-2026
       responses:
         "200":
           description: Logged in
@@ -591,8 +591,8 @@ paths:
                 user:
                   user_id: 1
                   school_id: "2099-0001"
-                  full_name: Librarian Clara Reyes
-                  email: clara.reyes@sorsu.edu.ph
+                  full_name: Librarian Marisol Gutierrez
+                  email: marisol.gutierrez@overdue.test
                   role: HOST
         "400":
           $ref: "#/components/responses/BadRequest"
