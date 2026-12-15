@@ -115,4 +115,43 @@ describe('Sessions & Gameplay HTTP API', () => {
     expect(lbRes.body.leaderboard[0].nickname).toBe('AlphaReader');
     expect(lbRes.body.leaderboard[0].rank).toBe(1);
   });
+  test('Status rules: the old ACTIVE alias is refused (400), and a lobby ended before it ran has no winner', async () => {
+    const hostAuth = await bearer('2099-0001');
+    const playerAuth = await bearer('2099-1003');
+
+    const createRes = await request(app)
+      .post('/api/v1/sessions')
+      .set('Authorization', hostAuth)
+      .send({ question_set_id: 1 });
+    expect(createRes.status).toBe(201);
+    const code = createRes.body.join_code;
+
+    const joinRes = await request(app)
+      .post(`/api/v1/sessions/${code}/players`)
+      .set('Authorization', playerAuth)
+      .send({ nickname: 'LobbyOnly' });
+    expect(joinRes.status).toBe(201);
+
+    const activeRes = await request(app)
+      .patch(`/api/v1/sessions/${code}`)
+      .set('Authorization', hostAuth)
+      .send({ status: 'ACTIVE' });
+    expect(activeRes.status).toBe(400);
+    expect(activeRes.body.error.code).toBe('VALIDATION_FAILED');
+
+    const endRes = await request(app)
+      .patch(`/api/v1/sessions/${code}`)
+      .set('Authorization', hostAuth)
+      .send({ status: 'FINISHED' });
+    expect(endRes.status).toBe(200);
+    expect(endRes.body.status).toBe('FINISHED');
+    expect(endRes.body.winner_player_id).toBeNull();
+
+    const againRes = await request(app)
+      .patch(`/api/v1/sessions/${code}`)
+      .set('Authorization', hostAuth)
+      .send({ status: 'RUNNING' });
+    expect(againRes.status).toBe(409);
+    expect(againRes.body.error.code).toBe('INVALID_STATUS_CHANGE');
+  });
 });
