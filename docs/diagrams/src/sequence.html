@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sequence</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  body { width: 1440px; }
+  main { padding: 0; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sequence Diagram: Submit Answer, Server-Side Scoring and the Race to 10 Books (v1.0.1)</h1>
+  <p>POST /api/v1/sessions/:code/answers end to end: trust boundaries, one transaction, and a compare-and-set finish</p>
+</header>
+<main><svg id="d" width="1440" height="1060" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<script>
+const svg = document.getElementById('d');
+const NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, text) {
+  const e = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const defs = el('defs', {});
+for (const [id, color] of [['a-dark', '#334155'], ['a-red', '#b91c1c'], ['a-green', '#047857'], ['a-blue', '#1d4ed8'], ['a-orange', '#b45309']]) {
+  const m = document.createElementNS(NS, 'marker');
+  for (const [k, v] of Object.entries({ id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto' })) m.setAttribute(k, v);
+  const p = document.createElementNS(NS, 'path');
+  p.setAttribute('d', 'M0,0 L10,5 L0,10 z'); p.setAttribute('fill', color);
+  m.appendChild(p); defs.appendChild(m);
+}
+
+const actors = [
+  { key: 'P', x: 110, title: 'Player Client', sub: 'Browser / Postman', color: '#1d4ed8' },
+  { key: 'M', x: 340, title: 'Middleware', sub: 'currentUser, validate', color: '#0369a1' },
+  { key: 'C', x: 570, title: 'session.controller', sub: 'submitAnswer()', color: '#047857' },
+  { key: 'S', x: 820, title: 'gameplay.service', sub: 'rules + scoring.js', color: '#b45309' },
+  { key: 'R', x: 1080, title: 'Repositories', sub: 'session / player / answer', color: '#334155' },
+  { key: 'D', x: 1320, title: 'PostgreSQL', sub: 'transaction + tables', color: '#0f172a' },
+];
+const X = Object.fromEntries(actors.map((a) => [a.key, a.x]));
+const BOTTOM = 1040;
+for (const a of actors) {
+  el('rect', { x: a.x - 95, y: 16, width: 190, height: 46, rx: 6, fill: a.color });
+  el('text', { x: a.x, y: 36, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, a.title);
+  el('text', { x: a.x, y: 53, 'text-anchor': 'middle', fill: '#e2e8f0', 'font-size': 10.5 }, a.sub);
+  el('line', { x1: a.x, y1: 62, x2: a.x, y2: BOTTOM, stroke: '#94a3b8', 'stroke-dasharray': '5,5' });
+}
+
+let y = 100;
+const STEP = 40;
+function msg(from, to, label, { reply = false, color = '#334155', marker = 'a-dark', highlight = false } = {}) {
+  const x1 = X[from], x2 = X[to];
+  if (highlight) {
+    const left = Math.min(x1, x2), width = Math.abs(x2 - x1);
+    el('rect', { x: left - 6, y: y - 22, width: width + 12, height: 30, fill: '#fef3c7', rx: 4 });
+  }
+  el('line', { x1, y1: y, x2: x2 + (x2 > x1 ? -2 : 2), y2: y, stroke: color, 'stroke-width': 1.7, 'stroke-dasharray': reply ? '6,4' : '', 'marker-end': `url(#${marker})` });
+  el('text', { x: (x1 + x2) / 2, y: y - 7, 'text-anchor': 'middle', 'font-size': 11.5, fill: color }, label);
+  y += STEP;
+}
+function note(at, lines, { highlight = false, width = 330 } = {}) {
+  const h = 16 * lines.length + 12;
+  el('rect', { x: X[at] - width / 2, y: y - 20, width, height: h, rx: 6, fill: highlight ? '#fef3c7' : '#f0f9ff', stroke: highlight ? '#b45309' : '#7dd3fc' });
+  lines.forEach((t, i) => el('text', { x: X[at] - width / 2 + 10, y: y - 2 + i * 16, 'font-size': 11, fill: '#0f172a' }, t));
+  y += h + 14;
+}
+
+msg('P', 'M', '1. POST /sessions/:code/answers + Authorization: Bearer <JWT>');
+msg('M', 'D', '2. token.verify() + SELECT * FROM users WHERE user_id = sub');
+msg('D', 'M', '3. account row (or 401 INVALID_TOKEN)', { reply: true });
+note('M', ['requireUser() passes; answerRules + validate()', 'check question_id and choice_id (400 VALIDATION_FAILED)']);
+msg('M', 'C', '4. sessionController.submitAnswer(req, res)');
+msg('C', 'S', '5. gameplayService.submitAnswer(code, matchedData, req.user)');
+msg('S', 'R', '6. findOrFail(code) + findSeat(session.id, user_id)');
+msg('R', 'D', '7. SELECT session and session_player seat');
+msg('D', 'S', "8. status must be RUNNING (409 SESSION_NOT_ACTIVE); seat must exist (403 FORBIDDEN)", { reply: true, color: '#b91c1c', marker: 'a-red' });
+msg('S', 'R', '9. questionRepository.findBySetAndPosition(setId, current_position)');
+msg('R', 'D', '10. SELECT current question + choices (with is_correct)');
+msg('D', 'S', '11. current question only (409 NOT_CURRENT_QUESTION); its own choice (400 INVALID_CHOICE)', { reply: true, color: '#b91c1c', marker: 'a-red' });
+note('S', [
+  '12. Server timing and scoring (scoring.js):',
+  'elapsedMs = now - session.question_started_at',
+  'points = round(1000 * (0.6 + 0.4 * (1 - elapsed / limit)))',
+  'wrong or late -> 0; a book only when points > 0',
+], { highlight: true, width: 360 });
+msg('S', 'R', '13. answerRepository.recordAnswer({ seat, points, incrementDistance })');
+msg('R', 'D', '14. BEGIN; INSERT player_answers (uq_one_answer -> 409 ALREADY_ANSWERED)');
+msg('R', 'D', '15. seat.increment(score, distance_progress); COMMIT');
+msg('S', 'R', '16. if distance_progress = 10: sessionRepository.finishWithWinner(session.id, seat.id)', { color: '#b45309', marker: 'a-orange', highlight: true });
+msg('R', 'D', "17. UPDATE sessions SET FINISHED, winner WHERE status = 'RUNNING'", { color: '#b45309', marker: 'a-orange', highlight: true });
+msg('D', 'S', '18. 1 row changed -> game_finished: true (0 rows: another player finished first)', { reply: true, color: '#b45309', marker: 'a-orange', highlight: true });
+msg('S', 'C', '19. { answer_id, is_correct, points_awarded, total_score, distance_progress, game_finished }', { reply: true, color: '#047857', marker: 'a-green' });
+msg('C', 'P', '20. 201 Created (time, score and winner decided by the server)', { reply: true, color: '#1d4ed8', marker: 'a-blue' });
+
+el('rect', { x: 30, y: BOTTOM - 4, width: 14, height: 12, fill: '#fef3c7', stroke: '#b45309' });
+el('text', { x: 50, y: BOTTOM + 6, 'font-size': 11, fill: '#475569' }, '= changed in v1.0.1');
+</script>
+</body>
+</html>

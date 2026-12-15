@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>activity</title>
+<link rel="stylesheet" href="diagram.css">
+<style>
+  body { width: 1420px; }
+  main { padding: 0; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Activity Diagram: Complete Multiplayer Game Lifecycle (v1.0.1)</h1>
+  <p>From question set to lobby, the question loop, the race to 10 books, the podium and Hub /results</p>
+</header>
+<main><svg id="d" width="1420" height="925" xmlns="http://www.w3.org/2000/svg"></svg></main>
+<script>
+const svg = document.getElementById('d');
+const NS = 'http://www.w3.org/2000/svg';
+function el(name, attrs, text) {
+  const e = document.createElementNS(NS, name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  svg.appendChild(e);
+  return e;
+}
+const defs = el('defs', {});
+const marker = document.createElementNS(NS, 'marker');
+for (const [k, v] of Object.entries({ id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto-start-reverse' })) marker.setAttribute(k, v);
+const tip = document.createElementNS(NS, 'path');
+tip.setAttribute('d', 'M0,0 L10,5 L0,10 z'); tip.setAttribute('fill', '#334155');
+marker.appendChild(tip); defs.appendChild(marker);
+
+// Swimlanes
+const lanes = [
+  { x: 30, w: 340, title: 'Host (HOST / ADMIN)', head: '#047857', fill: '#ecfdf5' },
+  { x: 370, w: 420, title: 'Players (authenticated PLAYER)', head: '#1d4ed8', fill: '#eff6ff' },
+  { x: 790, w: 340, title: 'API Server & PostgreSQL', head: '#b45309', fill: '#fffbeb' },
+  { x: 1130, w: 260, title: 'Library Game Hub', head: '#6d28d9', fill: '#f5f3ff' },
+];
+for (const l of lanes) {
+  el('rect', { x: l.x, y: 16, width: l.w, height: 870, fill: l.fill, stroke: '#cbd5e1' });
+  el('rect', { x: l.x, y: 16, width: l.w, height: 32, fill: l.head });
+  el('text', { x: l.x + l.w / 2, y: 37, 'text-anchor': 'middle', fill: '#fff', 'font-size': 13, 'font-weight': 700 }, l.title);
+}
+
+function node(cx, cy, title, sub, color, w = 270, h = 50, highlight = false) {
+  el('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 10, fill: highlight ? '#fef3c7' : '#fff', stroke: color, 'stroke-width': 2 });
+  el('text', { x: cx, y: cy - 4, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#0f172a' }, title);
+  el('text', { x: cx, y: cy + 14, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#334155' }, sub);
+}
+function diamond(cx, cy, text, color, highlight = false) {
+  const w = 86, h = 36;
+  el('polygon', { points: `${cx},${cy - h} ${cx + w},${cy} ${cx},${cy + h} ${cx - w},${cy}`, fill: highlight ? '#fef3c7' : '#fff', stroke: color, 'stroke-width': 2 });
+  el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: color }, text);
+}
+function line(points, label, lx, ly, color = '#334155', anchor = 'middle') {
+  el('polyline', { points: points.map((p) => p.join(',')).join(' '), fill: 'none', stroke: color, 'stroke-width': 1.8, 'marker-end': 'url(#arrow)' });
+  if (label) el('text', { x: lx, y: ly, 'text-anchor': anchor, 'font-size': 11, 'font-weight': 700, fill: color }, label);
+}
+
+const G = '#047857', B = '#1d4ed8', O = '#b45309', P = '#6d28d9';
+el('circle', { cx: 200, cy: 80, r: 11, fill: '#0f172a' });
+node(200, 140, 'Create Question Set & Questions', 'POST /question-sets + /questions (transaction)', G);
+node(200, 220, 'Open Game Lobby', 'POST /sessions -> LOBBY, six-digit code', G);
+node(580, 220, 'Join or Rejoin Lobby', 'POST /sessions/:code/players (201 / 200)', B);
+node(200, 310, 'Start Game', 'PATCH /sessions/:code { status: RUNNING }', G);
+node(960, 310, 'Freeze Set & Start Clock', 'current_position = 1, question_started_at = now', O);
+node(580, 400, 'Fetch Question & Answer', 'GET /question (no is_correct) -> POST /answers', B);
+node(960, 400, 'Time, Score & Commit (transaction)', 'pointsFor(); a book only when points > 0', O, 290, 50, true);
+diamond(960, 500, '10th book?', O, true);
+diamond(960, 610, 'More questions?', O);
+node(200, 500, 'Advance Next Question', 'PATCH { current_position: N + 1 } (no skipping)', G);
+node(200, 750, 'End Game', 'PATCH { status: FINISHED } (last question or early)', G);
+node(960, 750, 'Record FINISHED, ended_at & winner', '10th book: that player | host end: top score', O, 290, 50, true);
+node(580, 840, 'View Session Leaderboard', 'GET /sessions/:code/leaderboard (ranks 1, 2, 2, 4)', B, 300);
+node(1260, 750, 'Fetch Hub Results', 'GET /results?since= (X-Hub-Key)', P, 220);
+el('circle', { cx: 1260, cy: 840, r: 13, fill: '#fff', stroke: '#0f172a', 'stroke-width': 2 });
+el('circle', { cx: 1260, cy: 840, r: 8, fill: '#0f172a' });
+
+line([[200, 91], [200, 115]]);
+line([[200, 165], [200, 195]]);
+line([[335, 220], [445, 220]]);
+line([[200, 245], [200, 285]]);
+line([[335, 310], [825, 310]]);
+line([[960, 335], [960, 355], [580, 355], [580, 375]]);
+line([[715, 400], [815, 400]]);
+line([[960, 425], [960, 464]]);
+line([[1046, 500], [1075, 500], [1075, 724]], "Yes: wins now", 1052, 490, O, "start");
+line([[960, 536], [960, 574]], 'No', 968, 560, O, 'start');
+line([[874, 610], [200, 610], [200, 525]], 'Yes: host advances', 520, 602, G);
+line([[335, 500], [520, 500], [520, 425]]);
+line([[960, 646], [960, 680], [200, 680], [200, 725]], 'No: host ends the game', 600, 672, G);
+line([[335, 750], [815, 750]]);
+line([[960, 775], [960, 800], [580, 800], [580, 815]]);
+line([[1105, 750], [1150, 750]], '', 0, 0, P);
+line([[1260, 775], [1260, 827]], '', 0, 0, P);
+
+el("rect", { x: 40, y: 899, width: 14, height: 12, fill: '#fef3c7', stroke: '#b45309' });
+el("text", { x: 60, y: 909, "font-size": 11, fill: '#475569' }, '= changed in v1.0.1 (race to 10 books ends the game; late answers return no book)');
+</script>
+</body>
+</html>
