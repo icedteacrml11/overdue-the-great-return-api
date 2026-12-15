@@ -2,13 +2,17 @@ const sessionService = require('./session.service');
 const questionRepository = require('../repositories/question.repository');
 const playerRepository = require('../repositories/player.repository');
 const answerRepository = require('../repositories/answer.repository');
+const sessionRepository = require('../repositories/session.repository');
 const { badRequest, forbidden, notFound, conflict } = require('../errors/app-error');
 // The pure scoring rule lives in scoring.js so the seeders can reuse it.
 const { pointsFor } = require('./scoring');
 
+// Rule: the player who returns this many books wins and ends the race.
+const BOOKS_TO_WIN = 10;
+
 async function getCurrentQuestion(code) {
   const session = await sessionService.findOrFail(code);
-  if (!['ACTIVE', 'RUNNING'].includes(session.status) || !session.current_position) {
+  if (session.status !== 'RUNNING' || !session.current_position) {
     throw conflict('SESSION_NOT_ACTIVE', 'This game is not currently active.');
   }
   const question = await questionRepository.findBySetAndPosition(
@@ -22,9 +26,9 @@ async function getCurrentQuestion(code) {
 }
 
 async function submitAnswer(code, { question_id: questionId, choice_id: choiceId }, user) {
-  // 1. Game must be active/running (409)
+  // 1. Game must be RUNNING (409)
   const session = await sessionService.findOrFail(code);
-  if (!['ACTIVE', 'RUNNING'].includes(session.status) || !session.current_position) {
+  if (session.status !== 'RUNNING' || !session.current_position) {
     throw conflict('SESSION_NOT_ACTIVE', 'This game is not currently active.');
   }
 
@@ -55,7 +59,8 @@ async function submitAnswer(code, { question_id: questionId, choice_id: choiceId
   const elapsedMs = Math.max(0, Date.now() - startedAt);
   const isCorrect = Boolean(choice.is_correct);
   const points = pointsFor(currentQuestion, isCorrect, elapsedMs);
-  const incrementDistance = isCorrect && seat.distance_progress < 10;
+  // A book is returned only by a scored answer: wrong or late answers do not move the player.
+  const incrementDistance = points > 0 && seat.distance_progress < BOOKS_TO_WIN;
 
   const { answer, player } = await answerRepository.recordAnswer({
     seat,
@@ -67,6 +72,14 @@ async function submitAnswer(code, { question_id: questionId, choice_id: choiceId
     incrementDistance,
   });
 
+  // Rule: the first player to return every book wins, and the race ends at once.
+  // finishWithWinner only changes a game that is still RUNNING, so when two players
+  // return their last book at the same moment, only the first update wins.
+  let gameFinished = false;
+  if (player.distance_progress >= BOOKS_TO_WIN) {
+    gameFinished = await sessionRepository.finishWithWinner(session.id, player.id);
+  }
+
   return {
     answer_id: answer.id,
     question_id: currentQuestion.id,
@@ -76,6 +89,7 @@ async function submitAnswer(code, { question_id: questionId, choice_id: choiceId
     elapsed_ms: elapsedMs,
     total_score: player.score,
     distance_progress: player.distance_progress,
+    game_finished: gameFinished,
   };
 }
 

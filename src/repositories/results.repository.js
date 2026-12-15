@@ -11,8 +11,9 @@ async function findFinishedGamePlayers(since) {
       u.school_id,
       sp.nickname,
       sp.score,
+      -- Completed: returned all 10 books, or answered every question of the set.
       (
-        sp.distance_progress >= 5
+        sp.distance_progress >= 10
         OR (
           (SELECT COUNT(*) FROM questions q WHERE q.question_set_id = s.question_set_id) > 0
           AND (SELECT COUNT(*) FROM player_answers pa WHERE pa.session_player_id = sp.id)

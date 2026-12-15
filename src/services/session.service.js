@@ -11,9 +11,9 @@ function randomCode() {
 }
 
 // Rule: which status may follow which.
+// A game also becomes FINISHED by itself when a player returns all 10 books (gameplay.service).
 const NEXT_STATUS = {
-  LOBBY: ['ACTIVE', 'RUNNING', 'FINISHED'],
-  ACTIVE: ['FINISHED'],
+  LOBBY: ['RUNNING', 'FINISHED'],
   RUNNING: ['FINISHED'],
   FINISHED: [],
 };
@@ -70,7 +70,7 @@ async function changeStatus(code, payload, user) {
       throw conflict('INVALID_STATUS_CHANGE', `A ${session.status} game cannot become ${status}.`);
     }
     changes.status = status;
-    if (status === 'ACTIVE' || status === 'RUNNING') {
+    if (status === 'RUNNING') {
       const now = new Date();
       changes.started_at = now;
       changes.current_position = 1;
@@ -78,16 +78,20 @@ async function changeStatus(code, payload, user) {
     }
     if (status === 'FINISHED') {
       changes.ended_at = new Date();
-      const players = await playerRepository.findAllBySession(session.id);
-      if (players.length > 0) {
-        changes.winner_player_id = players[0].id;
+      // Rule: the host ended the race before anyone returned all 10 books, so the
+      // top score wins (findAllBySession sorts by score). A lobby that never ran has no winner.
+      if (session.status === 'RUNNING') {
+        const players = await playerRepository.findAllBySession(session.id);
+        if (players.length > 0) {
+          changes.winner_player_id = players[0].id;
+        }
       }
     }
   }
 
   if (nextPosition !== undefined && status === undefined) {
-    if (!['ACTIVE', 'RUNNING'].includes(session.status)) {
-      throw conflict('SESSION_NOT_ACTIVE', 'Start the game before advancing to the next question.');
+    if (session.status !== 'RUNNING') {
+      throw conflict('SESSION_NOT_ACTIVE', `A ${session.status} game has no next question: only a RUNNING game can advance.`);
     }
     if (nextPosition !== session.current_position + 1) {
       throw conflict('NOT_NEXT_QUESTION', `The next question is position ${session.current_position + 1}.`);

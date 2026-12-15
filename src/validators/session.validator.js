@@ -16,7 +16,7 @@ const statusRules = [
   codeParam,
   body('status')
     .optional()
-    .isIn(['ACTIVE', 'RUNNING', 'FINISHED']).withMessage('status must be ACTIVE, RUNNING, or FINISHED'),
+    .isIn(['RUNNING', 'FINISHED']).withMessage('status must be RUNNING or FINISHED'),
   body('current_position')
     .optional()
     .isInt({ min: 1 }).withMessage('current_position must be a positive whole number')

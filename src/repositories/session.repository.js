@@ -16,5 +16,16 @@ function countByQuestionSet(questionSetId) {
   return Session.count({ where: { question_set_id: questionSetId } });
 }
 
-module.exports = { findByCode, create, update, countByQuestionSet };
+// Ends a RUNNING game with this winner. The WHERE status = 'RUNNING' makes it a
+// compare-and-set: of two players who finish at the same moment, only the first
+// update changes the row. Returns true when this call ended the game.
+async function finishWithWinner(sessionId, winnerPlayerId) {
+  const [changed] = await Session.update(
+    { status: 'FINISHED', ended_at: new Date(), winner_player_id: winnerPlayerId },
+    { where: { id: sessionId, status: 'RUNNING' } }
+  );
+  return changed === 1;
+}
+
+module.exports = { findByCode, create, update, countByQuestionSet, finishWithWinner };
 
