@@ -9,7 +9,9 @@ info:
     Backend API for Overdue: The Great Return, a multiplayer quiz race for the SorSU Bulan Campus library.
     A host builds a question set, opens a game with a six-digit join code, and players race to return
     10 overdue books by answering trivia questions. The server times every answer and scores it with
-    round(1000 * (1 - elapsed / (2 * limit))); a wrong or late answer scores 0.
+    round(1000 * (0.6 + 0.4 * (1 - elapsed / limit))): 1000 at once, 800 at half time, 600 at the limit;
+    a wrong or late answer scores 0 and returns no book. The first player to return 10 books wins and
+    ends the game.
     Implements Hub Contract v1.3. Every error answers { "error": { "code", "message" } }.
 
 
@@ -336,7 +338,6 @@ components:
           type: string
           enum:
             - LOBBY
-            - ACTIVE
             - RUNNING
             - FINISHED
         current_position:
@@ -1156,8 +1157,9 @@ paths:
         - Sessions
       summary: Start or finish the game, or move to the next question (its host only)
       description: >
-        status LOBBY -> RUNNING (or ACTIVE) sets current_position 1 and starts the clock; any status -> FINISHED
-        ends it. current_position may only be the next position.
+        status LOBBY -> RUNNING sets current_position 1 and starts the clock; LOBBY or RUNNING -> FINISHED
+        ends it (the top score wins when the host ends a RUNNING game; a lobby that never ran has no winner).
+        A game also ends by itself when a player returns 10 books. current_position may only be the next position.
       security:
         - bearerAuth: []
       parameters:
@@ -1173,7 +1175,6 @@ paths:
                 status:
                   type: string
                   enum:
-                    - ACTIVE
                     - RUNNING
                     - FINISHED
                 current_position:
@@ -1248,7 +1249,7 @@ paths:
               example:
                 player_id: 4
                 nickname: Pageturner
-                score: 750
+                score: 800
                 distance_progress: 1
                 rejoined: true
                 session:
@@ -1299,7 +1300,7 @@ paths:
                   score: 1500
                   distance_progress: 2
                 - nickname: Bookworm
-                  score: 750
+                  score: 800
                   distance_progress: 1
         "400":
           $ref: "#/components/responses/BadRequest"
@@ -1341,7 +1342,9 @@ paths:
       description: >
         Checked in this order - the game is running (409 SESSION_NOT_ACTIVE), the caller is seated (403),
         it is the current question (409 NOT_CURRENT_QUESTION), the choice belongs to it (400 INVALID_CHOICE).
-        One answer per player per question (409 ALREADY_ANSWERED).
+        One answer per player per question (409 ALREADY_ANSWERED). A scored answer returns one book
+        (distance_progress + 1); the answer that returns a player's 10th book ends the game with that
+        player as the winner (game_finished true).
       security:
         - bearerAuth: []
       parameters:
@@ -1374,10 +1377,11 @@ paths:
                 question_id: 1
                 choice_id: 1
                 is_correct: true
-                points_awarded: 750
+                points_awarded: 800
                 elapsed_ms: 10000
-                total_score: 750
+                total_score: 800
                 distance_progress: 1
+                game_finished: false
         "400":
           description: VALIDATION_FAILED or INVALID_CHOICE
           content:
@@ -1441,7 +1445,7 @@ paths:
                     player_id: 5
                     user_id: 5
                     nickname: ReaderTwo
-                    score: 750
+                    score: 800
                     distance_progress: 1
         "400":
           $ref: "#/components/responses/BadRequest"

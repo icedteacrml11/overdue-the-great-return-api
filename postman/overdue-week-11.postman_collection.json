@@ -4,23 +4,74 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
-    { "key": "hubKey", "value": "dev-hub-key" },
-    { "key": "host", "value": "2099-0001" },
-    { "key": "otherHost", "value": "2099-0099" },
-    { "key": "player", "value": "2099-1001" },
-    { "key": "player2", "value": "2099-1002" },
-    { "key": "hostToken", "value": "" },
-    { "key": "otherHostToken", "value": "" },
-    { "key": "playerToken", "value": "" },
-    { "key": "player2Token", "value": "" },
-    { "key": "adminToken", "value": "" },
-    { "key": "adminUserId", "value": "" },
-    { "key": "wrongLoginBody", "value": "" },
-    { "key": "newUserId", "value": "" },
-    { "key": "setId", "value": "" },
-    { "key": "code", "value": "" },
-    { "key": "playerId", "value": "" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001/api/v1"
+    },
+    {
+      "key": "hubKey",
+      "value": "dev-hub-key"
+    },
+    {
+      "key": "host",
+      "value": "2099-0001"
+    },
+    {
+      "key": "otherHost",
+      "value": "2099-0099"
+    },
+    {
+      "key": "player",
+      "value": "2099-1001"
+    },
+    {
+      "key": "player2",
+      "value": "2099-1002"
+    },
+    {
+      "key": "hostToken",
+      "value": ""
+    },
+    {
+      "key": "otherHostToken",
+      "value": ""
+    },
+    {
+      "key": "playerToken",
+      "value": ""
+    },
+    {
+      "key": "player2Token",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "adminUserId",
+      "value": ""
+    },
+    {
+      "key": "wrongLoginBody",
+      "value": ""
+    },
+    {
+      "key": "newUserId",
+      "value": ""
+    },
+    {
+      "key": "setId",
+      "value": ""
+    },
+    {
+      "key": "code",
+      "value": ""
+    },
+    {
+      "key": "playerId",
+      "value": ""
+    }
   ],
   "item": [
     {
@@ -47,7 +98,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -75,7 +129,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -103,7 +160,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -131,7 +191,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -161,7 +224,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -197,7 +263,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -225,7 +294,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -253,7 +325,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -281,7 +356,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -310,7 +388,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -338,7 +419,10 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -366,7 +450,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/auth/me"
           }
@@ -412,7 +499,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}tampered" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}tampered"
+              }
             ],
             "url": "{{baseUrl}}/auth/me"
           }
@@ -436,7 +526,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "X-Demo-User", "value": "{{host}}" }
+              {
+                "key": "X-Demo-User",
+                "value": "{{host}}"
+              }
             ],
             "url": "{{baseUrl}}/auth/me"
           }
@@ -460,7 +553,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "url": "{{baseUrl}}/users"
           }
@@ -484,7 +580,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "url": "{{baseUrl}}/users"
           }
@@ -508,8 +607,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -537,8 +642,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -571,8 +682,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -600,8 +717,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -629,8 +752,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -680,7 +809,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets"
           }
@@ -703,7 +835,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets"
           }
@@ -726,7 +861,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/{{setId}}"
           }
@@ -750,7 +888,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/999"
           }
@@ -774,7 +915,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/abc"
           }
@@ -797,8 +941,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -826,8 +976,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{otherHostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{otherHostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -855,8 +1011,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -883,7 +1045,10 @@
           "request": {
             "method": "DELETE",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/{{setId}}"
           }
@@ -915,7 +1080,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets?page=1&limit=5&sort=id&order=asc"
           }
@@ -941,7 +1109,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets?q=zzzznotfound"
           }
@@ -965,7 +1136,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets?sort=password_hash"
           }
@@ -991,7 +1165,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/1?include=questions"
           }
@@ -1015,8 +1192,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1047,8 +1230,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1076,7 +1265,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/{{bankSetId}}/questions"
           }
@@ -1100,8 +1292,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1129,8 +1327,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1158,8 +1362,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1187,7 +1397,10 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "formdata",
@@ -1221,7 +1434,10 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "formdata",
@@ -1255,7 +1471,10 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "formdata",
@@ -1297,8 +1516,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1326,8 +1551,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1423,8 +1654,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1454,8 +1691,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1483,8 +1726,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1512,8 +1761,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1530,9 +1785,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 200 and session status is ACTIVE', function () {",
+                  "pm.test('status is 200 and session status is RUNNING', function () {",
                   "  pm.response.to.have.status(200);",
-                  "  pm.expect(pm.response.json().status).to.eql('ACTIVE');",
+                  "  pm.expect(pm.response.json().status).to.eql('RUNNING');",
                   "});"
                 ]
               }
@@ -1541,12 +1796,18 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+              "raw": "{\n  \"status\": \"RUNNING\"\n}"
             },
             "url": "{{baseUrl}}/sessions/{{code}}"
           }
@@ -1570,8 +1831,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1592,7 +1859,7 @@
                   "  pm.response.to.have.status(200);",
                   "  const body = pm.response.json();",
                   "  pm.expect(body.rejoined).to.eql(true);",
-                  "  pm.expect(body.session.status).to.eql('ACTIVE');",
+                  "  pm.expect(body.session.status).to.eql('RUNNING');",
                   "});"
                 ]
               }
@@ -1601,8 +1868,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1630,8 +1903,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1659,8 +1938,49 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RUNNING\"\n}"
+            },
+            "url": "{{baseUrl}}/sessions/{{code}}"
+          }
+        },
+        {
+          "name": "27b. The old ACTIVE status name - PATCH /sessions/{{code}} (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 400 VALIDATION_FAILED: a game in progress is called RUNNING', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "  pm.expect(pm.response.json().error.code).to.eql('VALIDATION_FAILED');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1710,7 +2030,10 @@
           "request": {
             "method": "DELETE",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "url": "{{baseUrl}}/question-sets/1"
           }
@@ -1740,8 +2063,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1769,8 +2098,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1797,8 +2132,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1825,8 +2166,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1846,6 +2193,7 @@
                   "pm.test('status is 200, current_position is 1, question_started_at is set', function () {",
                   "  pm.response.to.have.status(200);",
                   "  const body = pm.response.json();",
+                  "  pm.expect(body.status).to.eql('RUNNING');",
                   "  pm.expect(body.current_position).to.eql(1);",
                   "  pm.expect(body.question_started_at).to.be.a('string');",
                   "});"
@@ -1856,12 +2204,18 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"status\": \"ACTIVE\"\n}"
+              "raw": "{\n  \"status\": \"RUNNING\"\n}"
             },
             "url": "{{baseUrl}}/sessions/{{playCode}}"
           }
@@ -1901,11 +2255,13 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 201 and awards points', function () {",
+                  "pm.test('status is 201 and awards 600 to 1000 points (60% book share + speed bonus)', function () {",
                   "  pm.response.to.have.status(201);",
                   "  const body = pm.response.json();",
                   "  pm.expect(body.is_correct).to.eql(true);",
-                  "  pm.expect(body.points_awarded).to.be.above(0);",
+                  "  pm.expect(body.points_awarded).to.be.within(600, 1000);",
+                  "  pm.expect(body.distance_progress).to.eql(1);",
+                  "  pm.expect(body.game_finished).to.eql(false);",
                   "});"
                 ]
               }
@@ -1914,8 +2270,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1943,8 +2305,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -1971,8 +2339,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2000,8 +2374,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2029,8 +2409,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2083,8 +2469,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{playerToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2111,8 +2503,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{player2Token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{player2Token}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2140,8 +2538,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2169,8 +2573,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{hostToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -2225,7 +2635,10 @@
           "request": {
             "method": "GET",
             "header": [
-              { "key": "X-Hub-Key", "value": "{{hubKey}}" }
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}"
+              }
             ],
             "url": "{{baseUrl}}/results?since={{playSince}}"
           }
