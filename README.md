@@ -198,7 +198,7 @@ This repository includes a Render Blueprint in `render.yaml` (`overdue-the-great
 3. **Production startup (`npm run start:render`)**: Runs `sequelize-cli db:migrate && node scripts/create-admin.js && node src/server.js`. Seeders (`db:seed:all`) are intentionally **not** run in production so demo accounts with known passwords are never created on the public server.
 4. **Verify**: Open `/api/v1/health` (`https://overdue-the-great-return-orlina.onrender.com/api/v1/health`) and verify `"database": "up"`, and explore endpoints at `/api/v1/docs/`.
 
-> **Free-tier limits:** The Render free web service sleeps after 15 minutes of inactivity (taking ~1 minute to wake on the next request), uploaded cover files on the ephemeral disk do not survive restarts, and the free PostgreSQL database created on **Nov 14, 2026** expires 30 days after creation (Dec 14, 2026).
+> **Free-tier limits:** The Render free web service sleeps after 15 minutes of inactivity (taking ~1 minute to wake on the next request), uploaded cover files on the ephemeral disk do not survive restarts, and the free PostgreSQL database expires 30 days after creation. The first one (Nov 14, 2026) expired on Dec 14, 2026; it was recreated from the Blueprint on **Dec 15, 2026** and expires on **Jan 14, 2027**.
 
 ## SE1 Portfolio
 

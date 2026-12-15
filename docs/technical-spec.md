@@ -71,7 +71,7 @@ PostgreSQL enforces critical integrity invariants independently of application c
 - **Platform & Blueprint:** Deployed on Render (Singapore region) from [render.yaml](../render.yaml), provisioning web service `overdue-the-great-return-orlina` (Node 22+, free plan) and PostgreSQL 18 database `overdue-the-great-return-orlina-db`.
 - **Live Base URL:** `https://overdue-the-great-return-orlina.onrender.com/api/v1` (Swagger UI at `/docs/`, spec at `/openapi.json`).
 - **Start Command (`npm run start:render`):** Runs `sequelize-cli db:migrate && node scripts/create-admin.js && node src/server.js`. Seeders are intentionally excluded in production so demo credentials are never created on the public server; `ADMIN_SCHOOL_ID` and `ADMIN_PASSWORD` create the sole bootstrap `ADMIN`.
-- **Free-Tier Limits:** Service sleeps after 15 minutes without HTTP traffic (~60s cold start), ephemeral filesystem deletes uploaded `/uploads/covers/*` files on redeploy/restart, and the free Render PostgreSQL database expires 30 days after creation (`Nov 14, 2026` → `Dec 14, 2026`).
+- **Free-Tier Limits:** Service sleeps after 15 minutes without HTTP traffic (~60s cold start), ephemeral filesystem deletes uploaded `/uploads/covers/*` files on redeploy/restart, and the free Render PostgreSQL database expires 30 days after creation (first database `Nov 14, 2026` → expired `Dec 14, 2026`; recreated from the Blueprint `Dec 15, 2026` → expires `Jan 14, 2027`).
 
 ## 7. Decisions and their reasons
 
