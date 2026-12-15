@@ -21,7 +21,7 @@
 | Host Question Set Editor & Cover Upload | `GET /question-sets/{id}?include=questions`, `PATCH /question-sets/{id}`, `PUT /question-sets/{id}/cover`, `POST /question-sets/{id}/questions`, `PATCH /question-sets/{id}/questions/{questionId}`, `DELETE /question-sets/{id}/questions/{questionId}` |
 | Host Lobby & Game Control | `POST /sessions`, `GET /sessions/{code}`, `GET /sessions/{code}/players`, `PATCH /sessions/{code}` (`status: RUNNING`, `current_position: N`, `status: FINISHED`) |
 | Player Lobby Join / Rejoin | `GET /sessions/{code}`, `POST /sessions/{code}/players` (treats `201` join and `200 rejoined: true` identically), `GET /sessions/{code}/players` |
-| Live Trivia & Book-Return Track | `GET /sessions/{code}/question` (poll while active), `POST /sessions/{code}/answers`, `GET /sessions/{code}/leaderboard` |
+| Live Trivia & Book-Return Track | `GET /sessions/{code}/question` (poll while `RUNNING`), `POST /sessions/{code}/answers` (`game_finished: true` means this answer returned the 10th book and won), `GET /sessions/{code}` (poll `status`: the race can end without the host), `GET /sessions/{code}/leaderboard` |
 | Post-Game Podium | `GET /sessions/{code}`, `GET /sessions/{code}/leaderboard?limit=10`, `GET /game-info` |
 
 ## Known limits and the SE2 backlog

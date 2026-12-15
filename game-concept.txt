@@ -31,22 +31,23 @@ GOAL
   wins the round.
 
 SETUP
-  - A HOST creates a game session, which generates a 6-character JOIN CODE
-    (e.g. "482913").
+  - A HOST creates a game session; the server generates a six-digit JOIN CODE
+    (100000 to 999999, e.g. "482913").
   - PLAYERS enter the join code from their own devices to join the session lobby.
   - The session supports 1 to 30 players simultaneously.
   - The HOST selects a Question Set containing trivia questions.
 
 FLOW
-  1. HOST starts the session (status changes from LOBBY → ACTIVE).
+  1. HOST starts the session (status changes from LOBBY → RUNNING).
   2. All players receive the same question simultaneously.
   3. Each question has a time limit (15–20 seconds depending on type).
-  4. Players who answer correctly advance 1 step on the campus map.
-  5. Players who answer incorrectly or time out do not advance.
+  4. Players who answer correctly within the time limit advance 1 step on the
+     campus map (one book returned) and earn points.
+  5. Players who answer incorrectly or time out do not advance and earn 0.
   6. The race continues question by question.
-  7. The first player to reach distance_progress = 10 wins (winner_player_id
-     is recorded on the session).
-  8. Session status changes to FINISHED.
+  7. The first player to reach distance_progress = 10 wins: the server records
+     winner_player_id and the session becomes FINISHED at once.
+  8. If the host ends the game first, the top score wins.
 
 ================================================================================
 QUESTION TYPES
@@ -79,7 +80,10 @@ ROLES
 SCORING
 ================================================================================
 
-  score             Integer, starts at 0. Increases on correct answers.
+  score             Integer, starts at 0. A correct answer in time earns
+                    round(1000 x (0.6 + 0.4 x (1 - elapsed / limit))):
+                    1000 at once, 800 at half time, 600 at the limit.
+                    Wrong or late answers earn 0.
                     Cannot go below 0 (enforced by database constraint).
 
   distance_progress Integer 0–10. Tracks how many "books" the player has
@@ -91,7 +95,7 @@ SESSION STATES
 ================================================================================
 
   LOBBY    → Players are joining. Game has not started.
-  ACTIVE   → Game is in progress. Questions are being answered.
+  RUNNING  → Game is in progress. Questions are being answered.
   FINISHED → Game over. Winner has been recorded.
 
 ================================================================================
@@ -140,7 +144,7 @@ TECHNICAL SUMMARY
               GET /api/v1/game-info
 
   Players:    1 to 30 per session
-  Version:    1.0.0
+  Version:    1.0.1
   Team:       BSCS 3-2
 
 ================================================================================
